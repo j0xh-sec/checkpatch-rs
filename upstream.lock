@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/torvalds/linux",
+  "commit": "c562ba94045a68f8f6040d86f37c1a86e956df89",
+  "blobs": {
+    "scripts/checkpatch.pl": "b8b64f7201915b156fde14d996cee7a2e0f88689",
+    "scripts/const_structs.checkpatch": "6eb94fddc338a211a2aac9cb6e4cd9d15c4b4a6c",
+    "scripts/spelling.txt": "9ec2529bc58472902c9ec9e32bc3c8071ab7d792",
+    "Documentation/dev-tools/checkpatch.rst": "6139a08c34cd8d793b7080cf0bd452d54297683d"
+  },
+  "version": "0.32"
+}

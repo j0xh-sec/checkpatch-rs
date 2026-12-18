@@ -1,0 +1,3839 @@
+{
+  "commit": "c562ba94045a68f8f6040d86f37c1a86e956df89",
+  "blob": "b8b64f7201915b156fde14d996cee7a2e0f88689",
+  "source": "https://github.com/torvalds/linux/blob/c562ba94045a68f8f6040d86f37c1a86e956df89/scripts/checkpatch.pl",
+  "counts": {
+    "option_declarations": 40,
+    "listed": 232,
+    "active_names": 229,
+    "report_sites": 332,
+    "union_names": 234
+  },
+  "options": {
+    "q|quiet+": {
+      "line": 330,
+      "perl_target": "$quiet"
+    },
+    "v|verbose!": {
+      "line": 331,
+      "perl_target": "$verbose"
+    },
+    "tree!": {
+      "line": 332,
+      "perl_target": "$tree"
+    },
+    "signoff!": {
+      "line": 333,
+      "perl_target": "$chk_signoff"
+    },
+    "fixes-tag!": {
+      "line": 334,
+      "perl_target": "$chk_fixes_tag"
+    },
+    "patch!": {
+      "line": 335,
+      "perl_target": "$chk_patch"
+    },
+    "emacs!": {
+      "line": 336,
+      "perl_target": "$emacs"
+    },
+    "terse!": {
+      "line": 337,
+      "perl_target": "$terse"
+    },
+    "showfile!": {
+      "line": 338,
+      "perl_target": "$showfile"
+    },
+    "f|file!": {
+      "line": 339,
+      "perl_target": "$file"
+    },
+    "g|git!": {
+      "line": 340,
+      "perl_target": "$git"
+    },
+    "subjective!": {
+      "line": 341,
+      "perl_target": "$check"
+    },
+    "strict!": {
+      "line": 342,
+      "perl_target": "$check"
+    },
+    "ignore=s": {
+      "line": 343,
+      "perl_target": "@ignore"
+    },
+    "types=s": {
+      "line": 344,
+      "perl_target": "@use"
+    },
+    "show-types!": {
+      "line": 345,
+      "perl_target": "$show_types"
+    },
+    "list-types!": {
+      "line": 346,
+      "perl_target": "$list_types"
+    },
+    "max-line-length=i": {
+      "line": 347,
+      "perl_target": "$max_line_length"
+    },
+    "min-conf-desc-length=i": {
+      "line": 348,
+      "perl_target": "$min_conf_desc_length"
+    },
+    "tab-size=i": {
+      "line": 349,
+      "perl_target": "$tabsize"
+    },
+    "root=s": {
+      "line": 350,
+      "perl_target": "$root"
+    },
+    "summary!": {
+      "line": 351,
+      "perl_target": "$summary"
+    },
+    "mailback!": {
+      "line": 352,
+      "perl_target": "$mailback"
+    },
+    "summary-file!": {
+      "line": 353,
+      "perl_target": "$summary_file"
+    },
+    "fix!": {
+      "line": 354,
+      "perl_target": "$fix"
+    },
+    "fix-inplace!": {
+      "line": 355,
+      "perl_target": "$fix_inplace"
+    },
+    "ignore-perl-version!": {
+      "line": 356,
+      "perl_target": "$ignore_perl_version"
+    },
+    "spdx-cxx-comments!": {
+      "line": 357,
+      "perl_target": "$spdx_cxx_comments"
+    },
+    "debug=s": {
+      "line": 358,
+      "perl_target": "%debug"
+    },
+    "test-only=s": {
+      "line": 359,
+      "perl_target": "$tst_only"
+    },
+    "codespell!": {
+      "line": 360,
+      "perl_target": "$codespell"
+    },
+    "codespellfile=s": {
+      "line": 361,
+      "perl_target": "$user_codespellfile"
+    },
+    "typedefsfile=s": {
+      "line": 362,
+      "perl_target": "$typedefsfile"
+    },
+    "userspace!": {
+      "line": 363,
+      "perl_target": "$userspace"
+    },
+    "color=s": {
+      "line": 364,
+      "perl_target": "$color"
+    },
+    "no-color": {
+      "line": 365,
+      "perl_target": "$color"
+    },
+    "nocolor": {
+      "line": 366,
+      "perl_target": "$color"
+    },
+    "kconfig-prefix=s": {
+      "line": 367,
+      "perl_target": "${CONFIG_}"
+    },
+    "h|help": {
+      "line": 368,
+      "perl_target": "$help"
+    },
+    "version": {
+      "line": 369,
+      "perl_target": "$help"
+    }
+  },
+  "messages": {
+    "ALLOC_ARRAY_ARGS": {
+      "kind": "listed",
+      "list_index": 1,
+      "sites": [
+        {
+          "line": 7419,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ALLOC_SIZEOF_STRUCT": {
+      "kind": "listed",
+      "list_index": 2,
+      "sites": [
+        {
+          "line": 7347,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ALLOC_WITH_MULTIPLY": {
+      "kind": "listed",
+      "list_index": 3,
+      "sites": [
+        {
+          "line": 7398,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ALLOC_WITH_SIZEOF": {
+      "kind": "listed",
+      "list_index": 4,
+      "sites": [
+        {
+          "line": 7366,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ARCH_DEFINES": {
+      "kind": "listed",
+      "list_index": 5,
+      "sites": [
+        {
+          "line": 6827,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ARCH_INCLUDE_LINUX": {
+      "kind": "listed",
+      "list_index": 6,
+      "sites": [
+        {
+          "line": 6006,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ARRAY_SIZE": {
+      "kind": "listed",
+      "list_index": 7,
+      "sites": [
+        {
+          "line": 4836,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ASSIGNMENT_CONTINUATIONS": {
+      "kind": "listed",
+      "list_index": 8,
+      "sites": [
+        {
+          "line": 4020,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ASSIGN_IN_IF": {
+      "kind": "listed",
+      "list_index": 9,
+      "sites": [
+        {
+          "line": 5794,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "AVOID_BUG": {
+      "kind": "listed",
+      "list_index": 10,
+      "sites": [
+        {
+          "line": 4924,
+          "levels": [
+            "WARN",
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "AVOID_EXTERNS": {
+      "kind": "listed",
+      "list_index": 11,
+      "sites": [
+        {
+          "line": 7239,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 7259,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7278,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7286,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "AVOID_L_PREFIX": {
+      "kind": "listed",
+      "list_index": 12,
+      "sites": [
+        {
+          "line": 3984,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BAD_COMMIT_SEPARATOR": {
+      "kind": "listed",
+      "list_index": 13,
+      "sites": [
+        {
+          "line": 3069,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BAD_FIXES_TAG": {
+      "kind": "listed",
+      "list_index": 14,
+      "sites": [
+        {
+          "line": 3305,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BAD_REPORTED_BY_LINK": {
+      "kind": "listed",
+      "list_index": 15,
+      "sites": [
+        {
+          "line": 3253,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3256,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BAD_SIGN_OFF": {
+      "kind": "listed",
+      "list_index": 16,
+      "sites": [
+        {
+          "line": 3100,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3103,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3111,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3119,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3128,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3139,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 3148,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3159,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3169,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3213,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3226,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3235,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3239,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3242,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3245,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BAD_STABLE_ADDRESS_STYLE": {
+      "kind": "listed",
+      "list_index": 17,
+      "sites": [
+        {
+          "line": 3194,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BIT_MACRO": {
+      "kind": "listed",
+      "list_index": 18,
+      "sites": [
+        {
+          "line": 7438,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BLOCK_COMMENT_STYLE": {
+      "kind": "listed",
+      "list_index": 19,
+      "sites": [
+        {
+          "line": 4109,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4118,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4141,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BOOL_COMPARISON": {
+      "kind": "listed",
+      "list_index": 20,
+      "sites": [
+        {
+          "line": 7533,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BRACES": {
+      "kind": "listed",
+      "list_index": 21,
+      "sites": [
+        {
+          "line": 6288,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6292,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 6344,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6352,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 6357,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 6364,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "BRACKET_SPACE": {
+      "kind": "listed",
+      "list_index": 22,
+      "sites": [
+        {
+          "line": 5126,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "C99_COMMENTS": {
+      "kind": "listed",
+      "list_index": 23,
+      "sites": [
+        {
+          "line": 4673,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CAMELCASE": {
+      "kind": "listed",
+      "list_index": 24,
+      "sites": [
+        {
+          "line": 5978,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CODE_INDENT": {
+      "kind": "listed",
+      "list_index": 25,
+      "sites": [
+        {
+          "line": 3997,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_COMMENT_SYMBOL": {
+      "kind": "listed",
+      "list_index": 26,
+      "sites": [
+        {
+          "line": 3387,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_LOG_LONG_LINE": {
+      "kind": "listed",
+      "list_index": 27,
+      "sites": [
+        {
+          "line": 3351,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_LOG_USE_LINK": {
+      "kind": "listed",
+      "list_index": 28,
+      "sites": [
+        {
+          "line": 3369,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_LOG_VERSIONING": {
+      "kind": "listed",
+      "list_index": 29,
+      "sites": [
+        {
+          "line": 3366,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_LOG_WRONG_LINK": {
+      "kind": "listed",
+      "list_index": 30,
+      "sites": [
+        {
+          "line": 3380,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMMIT_MESSAGE": {
+      "kind": "listed",
+      "list_index": 31,
+      "sites": [
+        {
+          "line": 2989,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMPARISON_TO_NULL": {
+      "kind": "listed",
+      "list_index": 32,
+      "sites": [
+        {
+          "line": 6623,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "COMPLEX_MACRO": {
+      "kind": "listed",
+      "list_index": 33,
+      "sites": [
+        {
+          "line": 6115,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONCATENATED_STRING": {
+      "kind": "listed",
+      "list_index": 34,
+      "sites": [
+        {
+          "line": 6453,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONFIG_DESCRIPTION": {
+      "kind": "listed",
+      "list_index": 35,
+      "sites": [
+        {
+          "line": 3728,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONSIDER_COMPLETION": {
+      "kind": "listed",
+      "list_index": 36,
+      "sites": [
+        {
+          "line": 7544,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONSIDER_KSTRTO": {
+      "kind": "listed",
+      "list_index": 37,
+      "sites": [
+        {
+          "line": 7550,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONSTANT_COMPARISON": {
+      "kind": "listed",
+      "list_index": 38,
+      "sites": [
+        {
+          "line": 5715,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONSTANT_CONVERSION": {
+      "kind": "listed",
+      "list_index": 39,
+      "sites": [
+        {
+          "line": 6694,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONST_CONST": {
+      "kind": "listed",
+      "list_index": 40,
+      "sites": [
+        {
+          "line": 4804,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4807,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONST_READ_MOSTLY": {
+      "kind": "listed",
+      "list_index": 41,
+      "sites": [
+        {
+          "line": 6681,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONST_STRUCT": {
+      "kind": "listed",
+      "list_index": 42,
+      "sites": [
+        {
+          "line": 7579,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CONTEXT_UNSAFE": {
+      "kind": "listed",
+      "list_index": 43,
+      "sites": [
+        {
+          "line": 6821,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CORRUPTED_PATCH": {
+      "kind": "listed",
+      "list_index": 44,
+      "sites": [
+        {
+          "line": 3505,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "CVS_KEYWORD": {
+      "kind": "listed",
+      "list_index": 45,
+      "sites": [
+        {
+          "line": 4290,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DATA_RACE": {
+      "kind": "listed",
+      "list_index": 46,
+      "sites": [
+        {
+          "line": 6813,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DATE_TIME": {
+      "kind": "listed",
+      "list_index": 47,
+      "sites": [
+        {
+          "line": 7505,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEEP_INDENTATION": {
+      "kind": "listed",
+      "list_index": 48,
+      "sites": [
+        {
+          "line": 4411,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEFAULT_NO_BREAK": {
+      "kind": "listed",
+      "list_index": 49,
+      "sites": [
+        {
+          "line": 7490,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEFINE_ARCH_HAS": {
+      "kind": "listed",
+      "list_index": 50,
+      "sites": [
+        {
+          "line": 7600,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEPRECATED_API": {
+      "kind": "listed",
+      "list_index": 51,
+      "sites": [
+        {
+          "line": 7570,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEVICE_ATTR_FUNCTIONS": {
+      "kind": "listed",
+      "list_index": 52,
+      "sites": [
+        {
+          "line": 7742,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEVICE_ATTR_PERMS": {
+      "kind": "listed",
+      "list_index": 53,
+      "sites": [
+        {
+          "line": 7745,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEVICE_ATTR_RO": {
+      "kind": "listed",
+      "list_index": 54,
+      "sites": [
+        {
+          "line": 7715,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEVICE_ATTR_RW": {
+      "kind": "listed",
+      "list_index": 55,
+      "sites": [
+        {
+          "line": 7707,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DEVICE_ATTR_WO": {
+      "kind": "listed",
+      "list_index": 56,
+      "sites": [
+        {
+          "line": 7723,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DIFF_IN_COMMIT_MSG": {
+      "kind": "listed",
+      "list_index": 57,
+      "sites": [
+        {
+          "line": 3000,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DOS_LINE_ENDINGS": {
+      "kind": "listed",
+      "list_index": 58,
+      "sites": [
+        {
+          "line": 3654,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DO_WHILE_MACRO_WITH_TRAILING_SEMICOLON": {
+      "kind": "listed",
+      "list_index": 59,
+      "sites": [
+        {
+          "line": 6222,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DT_SCHEMA_BINDING_PATCH": {
+      "kind": "listed",
+      "list_index": 60,
+      "sites": [
+        {
+          "line": 3499,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DT_SPLIT_BINDING_PATCH": {
+      "kind": "listed",
+      "list_index": 61,
+      "sites": [
+        {
+          "line": 2966,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "DUPLICATED_SYSCTL_CONST": {
+      "kind": "listed",
+      "list_index": 62,
+      "sites": [
+        {
+          "line": 7828,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ELSE_AFTER_BRACE": {
+      "kind": "listed",
+      "list_index": 63,
+      "sites": [
+        {
+          "line": 5903,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EMAIL_SUBJECT": {
+      "kind": "listed",
+      "list_index": 64,
+      "sites": [
+        {
+          "line": 3316,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EMBEDDED_FILENAME": {
+      "kind": "listed",
+      "list_index": 65,
+      "sites": [
+        {
+          "line": 3885,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EMBEDDED_FUNCTION_NAME": {
+      "kind": "listed",
+      "list_index": 66,
+      "sites": [
+        {
+          "line": 6425,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ENOSYS": {
+      "kind": "listed",
+      "list_index": 67,
+      "sites": [
+        {
+          "line": 4982,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ENOTSUPP": {
+      "kind": "listed",
+      "list_index": 68,
+      "sites": [
+        {
+          "line": 4990,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EXECUTE_PERMISSIONS": {
+      "kind": "listed",
+      "list_index": 69,
+      "sites": [
+        {
+          "line": 3010,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EXPORTED_WORLD_WRITABLE": {
+      "kind": "listed",
+      "list_index": 70,
+      "sites": [
+        {
+          "line": 7689,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7783,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "EXPORT_SYMBOL": {
+      "kind": "listed",
+      "list_index": 71,
+      "sites": [
+        {
+          "line": 4727,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FILE_PATH_CHANGES": {
+      "kind": "listed",
+      "list_index": 72,
+      "sites": [
+        {
+          "line": 3491,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FLEXIBLE_ARRAY": {
+      "kind": "listed",
+      "list_index": 73,
+      "sites": [
+        {
+          "line": 7625,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FROM_SIGN_OFF_MISMATCH": {
+      "kind": "listed",
+      "list_index": 74,
+      "sites": [
+        {
+          "line": 7911,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 7914,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7917,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7920,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FSF_MAILING_ADDRESS": {
+      "kind": "listed",
+      "list_index": 75,
+      "sites": [
+        {
+          "line": 3678,
+          "levels": [
+            "ERROR",
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FUNCTION_ARGUMENTS": {
+      "kind": "listed",
+      "list_index": 76,
+      "sites": [
+        {
+          "line": 7264,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7298,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "FUNCTION_WITHOUT_ARGS": {
+      "kind": "listed",
+      "list_index": 77,
+      "sites": [
+        {
+          "line": 4846,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "GERRIT_CHANGE_ID": {
+      "kind": "listed",
+      "list_index": 78,
+      "sites": [
+        {
+          "line": 3322,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "GIT_COMMIT_ID": {
+      "kind": "listed",
+      "list_index": 79,
+      "sites": [
+        {
+          "line": 3470,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "GLOBAL_INITIALISERS": {
+      "kind": "listed",
+      "list_index": 80,
+      "sites": [
+        {
+          "line": 4734,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "HEXADECIMAL_BOOLEAN_TEST": {
+      "kind": "listed",
+      "list_index": 81,
+      "sites": [
+        {
+          "line": 5869,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "HOTPLUG_SECTION": {
+      "kind": "listed",
+      "list_index": 82,
+      "sites": [
+        {
+          "line": 4296,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "IF_0": {
+      "kind": "listed",
+      "list_index": 83,
+      "sites": [
+        {
+          "line": 6509,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "IF_1": {
+      "kind": "listed",
+      "list_index": 84,
+      "sites": [
+        {
+          "line": 6515,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INCLUDE_LINUX": {
+      "kind": "listed",
+      "list_index": 85,
+      "sites": [
+        {
+          "line": 6009,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INDENTED_LABEL": {
+      "kind": "listed",
+      "list_index": 86,
+      "sites": [
+        {
+          "line": 5640,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INITIALISED_STATIC": {
+      "kind": "listed",
+      "list_index": 87,
+      "sites": [
+        {
+          "line": 4742,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INIT_ATTRIBUTE": {
+      "kind": "listed",
+      "list_index": 88,
+      "sites": [
+        {
+          "line": 6655,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 6666,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INLINE": {
+      "kind": "listed",
+      "list_index": 89,
+      "sites": [
+        {
+          "line": 6856,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INLINE_LOCATION": {
+      "kind": "listed",
+      "list_index": 90,
+      "sites": [
+        {
+          "line": 6849,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "INVALID_UTF8": {
+      "kind": "listed",
+      "list_index": 91,
+      "sites": [
+        {
+          "line": 3519,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "IN_ATOMIC": {
+      "kind": "listed",
+      "list_index": 92,
+      "sites": [
+        {
+          "line": 7641,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 7644,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "IS_ENABLED_CONFIG": {
+      "kind": "listed",
+      "list_index": 93,
+      "sites": [
+        {
+          "line": 7447,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "JIFFIES_COMPARISON": {
+      "kind": "listed",
+      "list_index": 94,
+      "sites": [
+        {
+          "line": 6727,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6733,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "KREALLOC_ARG_REUSE": {
+      "kind": "listed",
+      "list_index": 95,
+      "sites": [
+        {
+          "line": 7413,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LEADING_SPACE": {
+      "kind": "listed",
+      "list_index": 96,
+      "sites": [
+        {
+          "line": 4233,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LIKELY_MISUSE": {
+      "kind": "listed",
+      "list_index": 97,
+      "sites": [
+        {
+          "line": 7607,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7634,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LINE_CONTINUATIONS": {
+      "kind": "listed",
+      "list_index": 98,
+      "sites": [
+        {
+          "line": 6186,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6503,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LINE_SPACING": {
+      "kind": "listed",
+      "list_index": 99,
+      "sites": [
+        {
+          "line": 4160,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 4171,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 4218,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LINUX_VERSION_CODE": {
+      "kind": "listed",
+      "list_index": 100,
+      "sites": [
+        {
+          "line": 4930,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LOCKDEP": {
+      "kind": "listed",
+      "list_index": 101,
+      "sites": [
+        {
+          "line": 7682,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LOGGING_CONTINUATION": {
+      "kind": "listed",
+      "list_index": 102,
+      "sites": [
+        {
+          "line": 6583,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LOGICAL_CONTINUATIONS": {
+      "kind": "listed",
+      "list_index": 103,
+      "sites": [
+        {
+          "line": 4032,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "LONG_LINE": {
+      "kind": "listed",
+      "list_index": 104,
+      "sites": [
+        {
+          "line": 3967,
+          "levels": [
+            "WARN",
+            "CHK"
+          ],
+          "type_assignment": 3925
+        }
+      ],
+      "commented_lines": []
+    },
+    "LONG_LINE_COMMENT": {
+      "kind": "listed",
+      "list_index": 105,
+      "sites": [
+        {
+          "line": 3967,
+          "levels": [
+            "WARN",
+            "CHK"
+          ],
+          "type_assignment": 3955
+        }
+      ],
+      "commented_lines": []
+    },
+    "LONG_LINE_STRING": {
+      "kind": "listed",
+      "list_index": 106,
+      "sites": [
+        {
+          "line": 3967,
+          "levels": [
+            "WARN",
+            "CHK"
+          ],
+          "type_assignment": 3960
+        }
+      ],
+      "commented_lines": []
+    },
+    "LONG_UDELAY": {
+      "kind": "listed",
+      "list_index": 107,
+      "sites": [
+        {
+          "line": 6711,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MACRO_ARG_PRECEDENCE": {
+      "kind": "listed",
+      "list_index": 108,
+      "sites": [
+        {
+          "line": 6155,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MACRO_ARG_REUSE": {
+      "kind": "listed",
+      "list_index": 109,
+      "sites": [
+        {
+          "line": 6148,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MACRO_ARG_UNUSED": {
+      "kind": "listed",
+      "list_index": 110,
+      "sites": [
+        {
+          "line": 6161,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MACRO_WITH_FLOW_CONTROL": {
+      "kind": "listed",
+      "list_index": 111,
+      "sites": [
+        {
+          "line": 6172,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MAINTAINERS_STYLE": {
+      "kind": "listed",
+      "list_index": 112,
+      "sites": [
+        {
+          "line": 3738,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3757,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3761,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3766,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MALFORMED_INCLUDE": {
+      "kind": "listed",
+      "list_index": 113,
+      "sites": [
+        {
+          "line": 4662,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MASK_THEN_SHIFT": {
+      "kind": "listed",
+      "list_index": 114,
+      "sites": [
+        {
+          "line": 6613,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MEMORY_BARRIER": {
+      "kind": "listed",
+      "list_index": 115,
+      "sites": [
+        {
+          "line": 6787,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6798,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MEMSET": {
+      "kind": "listed",
+      "list_index": 116,
+      "sites": [
+        {
+          "line": 7077,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 7080,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MINMAX": {
+      "kind": "listed",
+      "list_index": 117,
+      "sites": [
+        {
+          "line": 7182,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISORDERED_TYPE": {
+      "kind": "listed",
+      "list_index": 118,
+      "sites": [
+        {
+          "line": 4753,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISPLACED_INIT": {
+      "kind": "listed",
+      "list_index": 119,
+      "sites": [
+        {
+          "line": 6638,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 6641,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISSING_EOF_NEWLINE": {
+      "kind": "listed",
+      "list_index": 120,
+      "sites": [
+        {
+          "line": 3974,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISSING_FIXES_TAG": {
+      "kind": "listed",
+      "list_index": 121,
+      "sites": [
+        {
+          "line": 7888,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISSING_SENTINEL": {
+      "kind": "listed",
+      "list_index": 122,
+      "sites": [
+        {
+          "line": 7853,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISSING_SIGN_OFF": {
+      "kind": "listed",
+      "list_index": 123,
+      "sites": [
+        {
+          "line": 7894,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MISSING_SPACE": {
+      "kind": "unlisted",
+      "list_index": null,
+      "sites": [
+        {
+          "line": 6413,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MODIFIED_INCLUDE_ASM": {
+      "kind": "listed",
+      "list_index": 124,
+      "sites": [
+        {
+          "line": 2930,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MODULE_LICENSE": {
+      "kind": "listed",
+      "list_index": 125,
+      "sites": [
+        {
+          "line": 7814,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7818,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MSLEEP": {
+      "kind": "listed",
+      "list_index": 126,
+      "sites": [
+        {
+          "line": 6720,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MULTILINE_DEREFERENCE": {
+      "kind": "listed",
+      "list_index": 127,
+      "sites": [
+        {
+          "line": 4586,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MULTIPLE_ASSIGNMENTS": {
+      "kind": "listed",
+      "list_index": 128,
+      "sites": [
+        {
+          "line": 5493,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "MULTIPLE_DECLARATION": {
+      "kind": "listing_only",
+      "list_index": 129,
+      "sites": [],
+      "commented_lines": [
+        5508
+      ]
+    },
+    "MULTISTATEMENT_MACRO_USE_DO_WHILE": {
+      "kind": "listed",
+      "list_index": 130,
+      "sites": [
+        {
+          "line": 6109,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 6112,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NAKED_SSCANF": {
+      "kind": "listed",
+      "list_index": 131,
+      "sites": [
+        {
+          "line": 7214,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NEEDLESS_IF": {
+      "kind": "unlisted",
+      "list_index": null,
+      "sites": [
+        {
+          "line": 6525,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NEW_TYPEDEFS": {
+      "kind": "listed",
+      "list_index": 132,
+      "sites": [
+        {
+          "line": 4860,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NON_OCTAL_PERMISSIONS": {
+      "kind": "listed",
+      "list_index": 133,
+      "sites": [
+        {
+          "line": 7779,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NOT_UNIFIED_DIFF": {
+      "kind": "listed",
+      "list_index": 134,
+      "sites": [
+        {
+          "line": 7883,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NO_AUTHOR_SIGN_OFF": {
+      "kind": "listed",
+      "list_index": 135,
+      "sites": [
+        {
+          "line": 7908,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "NR_CPUS": {
+      "kind": "listed",
+      "list_index": 136,
+      "sites": [
+        {
+          "line": 7594,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "OBSOLETE": {
+      "kind": "listed",
+      "list_index": 137,
+      "sites": [
+        {
+          "line": 2949,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "ONE_SEMICOLON": {
+      "kind": "listed",
+      "list_index": 138,
+      "sites": [
+        {
+          "line": 7425,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "OOM_MESSAGE": {
+      "kind": "listed",
+      "list_index": 139,
+      "sites": [
+        {
+          "line": 6565,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "OPEN_BRACE": {
+      "kind": "listed",
+      "list_index": 140,
+      "sites": [
+        {
+          "line": 4433,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 4640,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5003,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5022,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 7322,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "OPEN_ENDED_LINE": {
+      "kind": "listed",
+      "list_index": 141,
+      "sites": [
+        {
+          "line": 4245,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PARENTHESIS_ALIGNMENT": {
+      "kind": "listed",
+      "list_index": 142,
+      "sites": [
+        {
+          "line": 4076,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PATCH_PREFIX": {
+      "kind": "listed",
+      "list_index": 143,
+      "sites": [
+        {
+          "line": 2925,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PLACEHOLDER_USE": {
+      "kind": "listed",
+      "list_index": 144,
+      "sites": [
+        {
+          "line": 3397,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "POINTER_LOCATION": {
+      "kind": "listed",
+      "list_index": 145,
+      "sites": [
+        {
+          "line": 4880,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 4907,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_DEFINED_ATTRIBUTE_MACRO": {
+      "kind": "listed",
+      "list_index": 146,
+      "sites": [
+        {
+          "line": 6910,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6924,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_DEV_LEVEL": {
+      "kind": "listed",
+      "list_index": 147,
+      "sites": [
+        {
+          "line": 4968,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_ETHER_ADDR_COPY": {
+      "kind": "listing_only",
+      "list_index": 148,
+      "sites": [],
+      "commented_lines": [
+        7089
+      ]
+    },
+    "PREFER_ETHER_ADDR_EQUAL": {
+      "kind": "listing_only",
+      "list_index": 149,
+      "sites": [],
+      "commented_lines": [
+        7100
+      ]
+    },
+    "PREFER_ETHTOOL_PUTS": {
+      "kind": "listed",
+      "list_index": 150,
+      "sites": [
+        {
+          "line": 7146,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7155,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_ETH_BROADCAST_ADDR": {
+      "kind": "listing_only",
+      "list_index": 151,
+      "sites": [],
+      "commented_lines": [
+        7119
+      ]
+    },
+    "PREFER_ETH_ZERO_ADDR": {
+      "kind": "listing_only",
+      "list_index": 152,
+      "sites": [],
+      "commented_lines": [
+        7113
+      ]
+    },
+    "PREFER_FALLTHROUGH": {
+      "kind": "listed",
+      "list_index": 153,
+      "sites": [
+        {
+          "line": 7476,
+          "levels": [
+            "WARN",
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_IS_ENABLED": {
+      "kind": "listed",
+      "list_index": 154,
+      "sites": [
+        {
+          "line": 7454,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_KERNEL_TYPES": {
+      "kind": "listed",
+      "list_index": 155,
+      "sites": [
+        {
+          "line": 6949,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_LORE_ARCHIVE": {
+      "kind": "listed",
+      "list_index": 156,
+      "sites": [
+        {
+          "line": 3479,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_PR_LEVEL": {
+      "kind": "listed",
+      "list_index": 157,
+      "sites": [
+        {
+          "line": 4958,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PREFER_SEQ_PUTS": {
+      "kind": "listed",
+      "list_index": 158,
+      "sites": [
+        {
+          "line": 7003,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PRINTF_0XDECIMAL": {
+      "kind": "listed",
+      "list_index": 159,
+      "sites": [
+        {
+          "line": 6496,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PRINTF_L": {
+      "kind": "listed",
+      "list_index": 160,
+      "sites": [
+        {
+          "line": 6484,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PRINTF_Z": {
+      "kind": "listed",
+      "list_index": 161,
+      "sites": [
+        {
+          "line": 6490,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PRINTK_RATELIMITED": {
+      "kind": "listed",
+      "list_index": 162,
+      "sites": [
+        {
+          "line": 4936,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "PRINTK_WITHOUT_KERN_LEVEL": {
+      "kind": "listed",
+      "list_index": 163,
+      "sites": [
+        {
+          "line": 4942,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "QUOTED_WHITESPACE_BEFORE_NEWLINE": {
+      "kind": "listed",
+      "list_index": 164,
+      "sites": [
+        {
+          "line": 6442,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "RCU_TASKS_TRACE": {
+      "kind": "listed",
+      "list_index": 165,
+      "sites": [
+        {
+          "line": 7671,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "REPEATED_WORD": {
+      "kind": "listed",
+      "list_index": 166,
+      "sites": [
+        {
+          "line": 3627,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3639,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "RETURN_PARENTHESES": {
+      "kind": "listed",
+      "list_index": 167,
+      "sites": [
+        {
+          "line": 5667,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "RETURN_VOID": {
+      "kind": "listed",
+      "list_index": 168,
+      "sites": [
+        {
+          "line": 5684,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SELF_ASSIGNMENT": {
+      "kind": "listed",
+      "list_index": 169,
+      "sites": [
+        {
+          "line": 4573,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SINGLE_STATEMENT_DO_WHILE_MACRO": {
+      "kind": "listed",
+      "list_index": 170,
+      "sites": [
+        {
+          "line": 6218,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SIZEOF_ADDRESS": {
+      "kind": "listed",
+      "list_index": 171,
+      "sites": [
+        {
+          "line": 6979,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SIZEOF_PARENTHESIS": {
+      "kind": "listed",
+      "list_index": 172,
+      "sites": [
+        {
+          "line": 6985,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SPACE_BEFORE_TAB": {
+      "kind": "listed",
+      "list_index": 173,
+      "sites": [
+        {
+          "line": 4007,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SPACING": {
+      "kind": "listed",
+      "list_index": 174,
+      "sites": [
+        {
+          "line": 4095,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5039,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5067,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5086,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5093,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5100,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5107,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5161,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5264,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5282,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5297,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5304,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5333,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5345,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5358,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5366,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5373,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5392,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5399,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5406,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5420,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5453,
+          "levels": [
+            "ERROR",
+            "CHK"
+          ]
+        },
+        {
+          "line": 5483,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 5516,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5534,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5544,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5552,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5563,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5573,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5671,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5742,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 6746,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": [
+        5079,
+        5526
+      ]
+    },
+    "SPDX_LICENSE_TAG": {
+      "kind": "listed",
+      "list_index": 175,
+      "sites": [
+        {
+          "line": 3849,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3855,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3860,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3867,
+          "levels": [
+            "WARN",
+            "CHK"
+          ]
+        },
+        {
+          "line": 3876,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3896,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3904,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SPLIT_STRING": {
+      "kind": "listed",
+      "list_index": 176,
+      "sites": [
+        {
+          "line": 6385,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SSCANF_TO_KSTRTO": {
+      "kind": "listed",
+      "list_index": 177,
+      "sites": [
+        {
+          "line": 7230,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STATIC_CONST": {
+      "kind": "listed",
+      "list_index": 178,
+      "sites": [
+        {
+          "line": 4816,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STATIC_CONST_CHAR_ARRAY": {
+      "kind": "listed",
+      "list_index": 179,
+      "sites": [
+        {
+          "line": 4779,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4786,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4795,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 4826,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STORAGE_CLASS": {
+      "kind": "listed",
+      "list_index": 180,
+      "sites": [
+        {
+          "line": 6833,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6841,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STRCPY": {
+      "kind": "listed",
+      "list_index": 181,
+      "sites": [
+        {
+          "line": 7128,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STRING_FRAGMENTS": {
+      "kind": "listed",
+      "list_index": 182,
+      "sites": [
+        {
+          "line": 6466,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STRLCPY": {
+      "kind": "listed",
+      "list_index": 183,
+      "sites": [
+        {
+          "line": 7134,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "STRNCPY": {
+      "kind": "listed",
+      "list_index": 184,
+      "sites": [
+        {
+          "line": 7140,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SUSPECT_CODE_INDENT": {
+      "kind": "listed",
+      "list_index": 185,
+      "sites": [
+        {
+          "line": 4546,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SUSPECT_COMMA_SEMICOLON": {
+      "kind": "listed",
+      "list_index": 186,
+      "sites": [
+        {
+          "line": 5655,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SWITCH_CASE_INDENT_LEVEL": {
+      "kind": "listed",
+      "list_index": 187,
+      "sites": [
+        {
+          "line": 4398,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SYMBOLIC_PERMS": {
+      "kind": "listed",
+      "list_index": 188,
+      "sites": [
+        {
+          "line": 7794,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "SYSFS_EMIT": {
+      "kind": "listed",
+      "list_index": 189,
+      "sites": [
+        {
+          "line": 7615,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TABSTOP": {
+      "kind": "listed",
+      "list_index": 190,
+      "sites": [
+        {
+          "line": 4048,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TEST_ATTR": {
+      "kind": "debug",
+      "list_index": 191,
+      "sites": [
+        {
+          "line": 4628,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TEST_NOT_ATTR": {
+      "kind": "debug",
+      "list_index": 192,
+      "sites": [
+        {
+          "line": 4631,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TEST_NOT_TYPE": {
+      "kind": "debug",
+      "list_index": 193,
+      "sites": [
+        {
+          "line": 4620,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TEST_TYPE": {
+      "kind": "debug",
+      "list_index": 194,
+      "sites": [
+        {
+          "line": 4617,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TRACE_PRINTK": {
+      "kind": "listed",
+      "list_index": 195,
+      "sites": [
+        {
+          "line": 4974,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TRACING_LOGGING": {
+      "kind": "listed",
+      "list_index": 196,
+      "sites": [
+        {
+          "line": 6433,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TRAILING_SEMICOLON": {
+      "kind": "listed",
+      "list_index": 197,
+      "sites": [
+        {
+          "line": 4443,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 6230,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TRAILING_STATEMENTS": {
+      "kind": "listed",
+      "list_index": 198,
+      "sites": [
+        {
+          "line": 5840,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5878,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5884,
+          "levels": [
+            "ERROR"
+          ]
+        },
+        {
+          "line": 5895,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TRAILING_WHITESPACE": {
+      "kind": "listed",
+      "list_index": 199,
+      "sites": [
+        {
+          "line": 3661,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TYPECAST_INT_CONSTANT": {
+      "kind": "listed",
+      "list_index": 200,
+      "sites": [
+        {
+          "line": 6970,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "TYPO_SPELLING": {
+      "kind": "listed",
+      "list_index": 201,
+      "sites": [
+        {
+          "line": 3575,
+          "levels": [
+            "WARN",
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UAPI_INCLUDE": {
+      "kind": "listed",
+      "list_index": 202,
+      "sites": [
+        {
+          "line": 4666,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNCOMMENTED_DEFINITION": {
+      "kind": "listed",
+      "list_index": 203,
+      "sites": [
+        {
+          "line": 6760,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNCOMMENTED_RGMII_MODE": {
+      "kind": "listed",
+      "list_index": 204,
+      "sites": [
+        {
+          "line": 3817,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNDOCUMENTED_DT_STRING": {
+      "kind": "listed",
+      "list_index": 205,
+      "sites": [
+        {
+          "line": 3796,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 3804,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNDOCUMENTED_SETUP": {
+      "kind": "listed",
+      "list_index": 206,
+      "sites": [
+        {
+          "line": 7332,
+          "levels": [
+            "CHK"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNINITIALIZED_PTR_WITH_FREE": {
+      "kind": "listed",
+      "list_index": 207,
+      "sites": [
+        {
+          "line": 7859,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNKNOWN_COMMIT_ID": {
+      "kind": "listed",
+      "list_index": 208,
+      "sites": [
+        {
+          "line": 3589,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_BREAK": {
+      "kind": "listed",
+      "list_index": 209,
+      "sites": [
+        {
+          "line": 4280,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_CASTS": {
+      "kind": "listed",
+      "list_index": 210,
+      "sites": [
+        {
+          "line": 7339,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_ELSE": {
+      "kind": "listed",
+      "list_index": 211,
+      "sites": [
+        {
+          "line": 4269,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_INT": {
+      "kind": "listed",
+      "list_index": 212,
+      "sites": [
+        {
+          "line": 4770,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_KERN_LEVEL": {
+      "kind": "listed",
+      "list_index": 213,
+      "sites": [
+        {
+          "line": 6574,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_MODIFIER": {
+      "kind": "listed",
+      "list_index": 214,
+      "sites": [
+        {
+          "line": 6599,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNNECESSARY_PARENTHESES": {
+      "kind": "listed",
+      "list_index": 215,
+      "sites": [
+        {
+          "line": 5586,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5598,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5628,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 5697,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UNSPECIFIED_INT": {
+      "kind": "listed",
+      "list_index": 216,
+      "sites": [
+        {
+          "line": 4601,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_DEVICE_INITCALL": {
+      "kind": "listed",
+      "list_index": 217,
+      "sites": [
+        {
+          "line": 7556,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_FUNC": {
+      "kind": "listed",
+      "list_index": 218,
+      "sites": [
+        {
+          "line": 7496,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_LOCKDEP": {
+      "kind": "listed",
+      "list_index": 219,
+      "sites": [
+        {
+          "line": 7562,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_NEGATIVE_ERRNO": {
+      "kind": "listed",
+      "list_index": 220,
+      "sites": [
+        {
+          "line": 5735,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_RELATIVE_PATH": {
+      "kind": "listed",
+      "list_index": 221,
+      "sites": [
+        {
+          "line": 2566,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USE_SPINLOCK_T": {
+      "kind": "listed",
+      "list_index": 222,
+      "sites": [
+        {
+          "line": 6994,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "USLEEP_RANGE": {
+      "kind": "listed",
+      "list_index": 223,
+      "sites": [
+        {
+          "line": 6707,
+          "levels": [
+            "CHK"
+          ]
+        },
+        {
+          "line": 7195,
+          "levels": [
+            "WARN"
+          ]
+        },
+        {
+          "line": 7199,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "UTF8_BEFORE_PATCH": {
+      "kind": "listed",
+      "list_index": 224,
+      "sites": [
+        {
+          "line": 3543,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "VOLATILE": {
+      "kind": "listed",
+      "list_index": 225,
+      "sites": [
+        {
+          "line": 6374,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "VSPRINTF_POINTER_EXTENSION": {
+      "kind": "listed",
+      "list_index": 226,
+      "sites": [
+        {
+          "line": 7061,
+          "levels": [
+            "WARN",
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "VSPRINTF_SPECIFIER_PX": {
+      "kind": "listed",
+      "list_index": 227,
+      "sites": [
+        {
+          "line": 7044,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "WAITQUEUE_ACTIVE": {
+      "kind": "listed",
+      "list_index": 228,
+      "sites": [
+        {
+          "line": 6805,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "WEAK_DECLARATION": {
+      "kind": "listed",
+      "list_index": 229,
+      "sites": [
+        {
+          "line": 6934,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "WHILE_AFTER_BRACE": {
+      "kind": "listed",
+      "list_index": 230,
+      "sites": [
+        {
+          "line": 5929,
+          "levels": [
+            "ERROR"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "WHITESPACE_AFTER_LINE_CONTINUATION": {
+      "kind": "listed",
+      "list_index": 231,
+      "sites": [
+        {
+          "line": 5987,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    },
+    "YIELD": {
+      "kind": "listed",
+      "list_index": 232,
+      "sites": [
+        {
+          "line": 7511,
+          "levels": [
+            "WARN"
+          ]
+        }
+      ],
+      "commented_lines": []
+    }
+  }
+}

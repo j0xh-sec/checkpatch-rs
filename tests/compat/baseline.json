@@ -1,0 +1,923 @@
+{
+  "commit": "c562ba94045a68f8f6040d86f37c1a86e956df89",
+  "reference": {
+    "help": {
+      "argv": [
+        "--help"
+      ],
+      "exit": 0,
+      "stdout_sha256": "995e99b1e4c5b8354224b0226292de97959325fb158fe71efcd8b77898c039d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "version": {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "995e99b1e4c5b8354224b0226292de97959325fb158fe71efcd8b77898c039d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "list": {
+      "argv": [
+        "--list-types",
+        "--color=never"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7d66c26bfeebdbd02a555e97dc967c0d91f18a6f1527081e486a591fb0f8f51a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "list-color": {
+      "argv": [
+        "--color=always",
+        "--list-types"
+      ],
+      "exit": 0,
+      "stdout_sha256": "91470e394752c1d59e0b3e8aa776ab24ab9fc1460949a8e55bd4b991ba970325",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "list-verbose": {
+      "argv": [
+        "-v",
+        "--list-types"
+      ],
+      "exit": 0,
+      "stdout_sha256": "efd5a70e26049cc79c39ac2c5babe4e0ea22161474c348065140ce450e0a6baa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "unknown-option": {
+      "argv": [
+        "--does-not-exist"
+      ],
+      "exit": 1,
+      "stdout_sha256": "995e99b1e4c5b8354224b0226292de97959325fb158fe71efcd8b77898c039d4",
+      "stderr_sha256": "46943e30cdd573e8bebf932ed6e9d369fad4ca2469ef859054acb5dd4bc07101",
+      "types_seen": [],
+      "changed": {}
+    },
+    "conflict": {
+      "argv": [
+        "--verbose",
+        "--terse"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "59c61432becd092ab2cbd98548f3d6b1d6a327d5619f6c7657d7de1a7d60b20f",
+      "types_seen": [],
+      "changed": {}
+    },
+    "git-file-conflict": {
+      "argv": [
+        "--git",
+        "--file"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ce97858dbc2099318f2f5ede11602266849427759783ed16a8f56b4420ff1c04",
+      "types_seen": [],
+      "changed": {}
+    },
+    "invalid-tab": {
+      "argv": [
+        "--no-tree",
+        "--tab-size=1"
+      ],
+      "exit": 25,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "20b5f6285f938ccebe9a67b86118b89973a02242817a02f2c402724da21f7b4d",
+      "types_seen": [],
+      "changed": {}
+    },
+    "invalid-color": {
+      "argv": [
+        "--color=wrong"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "571ac13eff5ea22fb3e62553d86d945b64a869635a892be67a5892a41f11d810",
+      "types_seen": [],
+      "changed": {}
+    },
+    "outside-tree": {
+      "argv": [
+        "clean.patch"
+      ],
+      "exit": 2,
+      "stdout_sha256": "28a96b4d7abccd403b6d28281f78649125cedf8a56572dac46f5357f8c880d86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "bad-root": {
+      "argv": [
+        "--root=.",
+        "clean.patch"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2e735836cf7c40c3423762af6707a464b3be2811210cec8cceda4654af80f7ed",
+      "types_seen": [],
+      "changed": {}
+    },
+    "missing-file": {
+      "argv": [
+        "--no-tree",
+        "missing.patch"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7c51635e5983c78c8167e08bad9a1bbb9876815af883910bddb7a0b7426f26c4",
+      "types_seen": [],
+      "changed": {}
+    },
+    "missing-git": {
+      "argv": [
+        "--no-tree",
+        "--git",
+        "HEAD"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c359c44e7a8e90ee76dddd9dcd25b1edff087d30750eee794d9988a7148d5023",
+      "types_seen": [],
+      "changed": {}
+    },
+    "clean": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "363e053c8e7fefcf3deb6b63edc34ef30dd9c4c0b919080105c318dc100c1a7a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "empty": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "empty.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "plain": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "other.txt"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c5ed772a338318915b2796af43fe98e6f8525bbe862b48c5537c3acc0af3a7a8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NOT_UNIFIED_DIFF"
+      ],
+      "changed": {}
+    },
+    "no-patch": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--no-patch",
+        "other.txt"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "mailback": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--mailback",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "hidden": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "77066017167359215e92527e08e4910e7f960fa1401731b53cc40ab0500bcfab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "hidden-fix": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--types",
+        "MISSING_SPACE,NEEDLESS_IF",
+        "--fix",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "0294d92991166209cd6a759d67555d7288bebcbf6f9d2154ef8714bc0ecc9cd9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {
+        "demo.patch.EXPERIMENTAL-checkpatch-fixes": {
+          "sha256": "63ac5917e8321037ec30b901760e00a8e1c31f52d9eabbac5b29a39e94fff127",
+          "mode": "0o644"
+        }
+      }
+    },
+    "hidden-inplace": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--types",
+        "NEEDLESS_IF",
+        "--fix-inplace",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e6de6cb88a67c7aba8503eeaaff9fd87e40662295f2275e3bd1fb8898f3391b2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NEEDLESS_IF"
+      ],
+      "changed": {
+        "demo.patch": {
+          "sha256": "63ac5917e8321037ec30b901760e00a8e1c31f52d9eabbac5b29a39e94fff127",
+          "mode": "0o644"
+        }
+      }
+    },
+    "filter-precedence": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--ignore",
+        "NEEDLESS_IF",
+        "--types",
+        "needless_if",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "3bab57f77cf308541389c51004da84003dde7b2abfecfe3da78fa310f0495431",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "ignore-fix": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--ignore",
+        "NEEDLESS_IF,SPLIT_STRING",
+        "--fix",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f3001d71a40405e4b9d1b499862a752bfd521cbadcb92619e358cdbc8c99801a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "MISSING_SPACE"
+      ],
+      "changed": {}
+    },
+    "test-only": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--test-only=kfree",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c724aa559ef25adb14211e238fb0a100e0b0faee5d57d43ef366f764f3efcd46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "terse": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--terse",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "77251ef49a45df6e151f8f60498cc38d6255bdf5fe5d22387e5c900696ff273b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "emacs": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--emacs",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "ebaee264f845903b5322f32b3d443c0a58bd9e8682af8b52f75a78b69c9d2b83",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "showfile": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--showfile",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9bbc222d358ca1b260164b2ba7b410a0758c8a643eae71dd56b2c2a4b5167cac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "verbose": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--verbose",
+        "demo.patch",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "4c37264b2164a89c206e15ac5eba81d64c268895aa9db502a1242532ed87a7d5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF",
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "color": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--color=always",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "dcb0f191c7a12e27fb4a7af268df0b361d164a5104b41d7e7960ba72dcb6a72e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "strict": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--strict",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e0a3807abd898a99b7128054c9bb748ce27462ee9123f66e6a9ce71ca6d72f14",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "ordered": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--summary-file",
+        "clean.patch",
+        "demo.patch",
+        "bad.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "31104fef1bf1546431946caeabccc421c11ec4cc4d7a1162f985919c8bbc8674",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF",
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {}
+    },
+    "early-exit": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "bad.patch",
+        "empty.patch",
+        "demo.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a761b03237089a8714e666ce7b5c7a2f19ffe4478b936a15f8b21e27e04ca1de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {}
+    },
+    "quiet": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-q",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "quiet-twice": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-q",
+        "-q",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "65cd5dae2073b23fbbe1aa3ae3f91ba2ed11ef4dcde6f515250c4c1d4574cee9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "no-summary": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--no-summary",
+        "bad.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "a98892e6a92af5ea53d32cf44881a2888795cb9437edb8321bfda864c9b860d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {}
+    },
+    "whitespace": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "bad.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "54ac6a305bbbb5d817b4b49d79e90852dddc225c77cb43f49d134d5192a13430",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {}
+    },
+    "sidecar": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--fix",
+        "bad.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "b092a8ff735e3ba4b25f1ec5cada0d73a3ae85f987f567052d10185e56b7eacd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {
+        "bad.patch.EXPERIMENTAL-checkpatch-fixes": {
+          "sha256": "ad93d6785bf36edc3e9f4f63cf7958a5cfe4c3aa574ac43ebb896fe09d5008c2",
+          "mode": "0o644"
+        }
+      }
+    },
+    "inplace": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--fix-inplace",
+        "bad.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f520cffca5db44537e1c89a7b94b94fb48a7c714925becdbb9c566000c1ced4f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {
+        "bad.patch": {
+          "sha256": "ad93d6785bf36edc3e9f4f63cf7958a5cfe4c3aa574ac43ebb896fe09d5008c2",
+          "mode": "0o644"
+        }
+      }
+    },
+    "no-edit": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--fix",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "363e053c8e7fefcf3deb6b63edc34ef30dd9c4c0b919080105c318dc100c1a7a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "file": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-f",
+        "demo.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c735d6d7bea0d44093d967c664aca8eed380f7435eb8a68397a67eb42771ac94",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {}
+    },
+    "file-fix": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-f",
+        "--fix",
+        "demo.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "646302d99581b2f51968037483c391d370e3ed361900313b1e5da438d56b6446",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {
+        "demo.c.EXPERIMENTAL-checkpatch-fixes": {
+          "sha256": "7588bb90cd0f9e6bf1bc8a52bfdc2e632ed5f7df7be23440ffee9880ad23b3bc",
+          "mode": "0o644"
+        }
+      }
+    },
+    "long-patch": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "long.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "fca31dd71611d4e40e8f0f551310c2f2b41549ef414e49b32c73ecf654460992",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "LONG_LINE"
+      ],
+      "changed": {}
+    },
+    "long-file": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-f",
+        "long.c"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5f8d230f7bf9092bdf2a83af7866e8a7a38106db2144faa0165ec6f025542133",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "long-strict": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--strict",
+        "-f",
+        "long.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e4e3478820ccfeb12cab08e0b16b7431dbdc35939d52b314337919176a6dbfd2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "LONG_LINE",
+        "LINE_SPACING"
+      ],
+      "changed": {}
+    },
+    "long-net": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-f",
+        "net/long.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9d1bcabc1814e2143b3556da52891d47c9690d6e6cf7edfda2a1390b05841912",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "LONG_LINE",
+        "LINE_SPACING"
+      ],
+      "changed": {}
+    },
+    "stdin": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c7fcfba1f6bc693a1e960e6e0664e0dbdc2f78c3b37fa591b08f8d49021e1a5b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "invalid-utf8": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fa047a708e04d4a21d0dc8e7730f7217c212a847245c4d820b3596deb123fa7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "crlf": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c962e83441b3a6950a145846f7db56250659e319aec85c3b5f96d9c541835497",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "DIFF_IN_COMMIT_MSG",
+        "BAD_COMMIT_SEPARATOR",
+        "COMMIT_MESSAGE",
+        "DOS_LINE_ENDINGS",
+        "MISSING_SIGN_OFF"
+      ],
+      "changed": {}
+    },
+    "no-final-lf": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fa047a708e04d4a21d0dc8e7730f7217c212a847245c4d820b3596deb123fa7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [],
+      "changed": {}
+    },
+    "mail": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "a69b5f1b8e4277d7dbb1e5c7f1039b5e4db1c2512299463c12e06591d6ffad52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "MISSING_SIGN_OFF"
+      ],
+      "changed": {}
+    },
+    "maintainers": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "a9be58e55f38aa4b72b3e6170eb263b45c089582f23a82a60f34739d422a8eca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "MAINTAINERS_STYLE"
+      ],
+      "changed": {}
+    },
+    "multi-hunk": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--fix",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e2ee620dcd3f15d8024b739a2e17c1a5199f7a025a86afa58ddf12eb2013fa3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF",
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {
+        "-.EXPERIMENTAL-checkpatch-fixes": {
+          "sha256": "036d69bb902609ff3a5e0c2eb514d6043d05ec9999631f71ad2cd57cf6165e04",
+          "mode": "0o644"
+        }
+      }
+    },
+    "multifile": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "6b52a0a402b01ae44cfd3a62d237bee23ab61b3501e223f19df447122243fa24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB",
+        "SPLIT_STRING",
+        "MISSING_SPACE",
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "implicit-stdin": {
+      "argv": [
+        "--no-tree",
+        "--show-types"
+      ],
+      "exit": 1,
+      "stdout_sha256": "4052920f17ebd76405665f8a71fce583fb70ee6174945eb3f4a667d2909c9814",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "SPACE_BEFORE_TAB"
+      ],
+      "changed": {}
+    },
+    "config-home": {
+      "argv": [
+        "--no-tree",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9be3fcd1500a96018db524292b0aabc7ff0ce1a35feecdb8a654e5de1062909a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "config-priority": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "demo.patch"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9be3fcd1500a96018db524292b0aabc7ff0ce1a35feecdb8a654e5de1062909a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "NEEDLESS_IF"
+      ],
+      "changed": {}
+    },
+    "config-fallback": {
+      "argv": [
+        "--no-tree",
+        "clean.patch"
+      ],
+      "exit": 0,
+      "stdout_sha256": "363e053c8e7fefcf3deb6b63edc34ef30dd9c4c0b919080105c318dc100c1a7a",
+      "stderr_sha256": "7a7eda947bb3db8d9e990f48f45df731a131dccdfeb7e29c7d9148a45214bd66",
+      "types_seen": [],
+      "changed": {}
+    },
+    "codespell": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--codespell",
+        "--codespellfile=dict.txt",
+        "-"
+      ],
+      "exit": 1,
+      "stdout_sha256": "134c373374efed320208f260eeafee7d3d4a1ddcbfe904918820fe77764a87a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TYPO_SPELLING"
+      ],
+      "changed": {}
+    },
+    "git-one": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--git",
+        "HEAD"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f871f8d6a80e64e8530389f0862bf8af3915e7cd553e0b92388cbdf584c263dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {}
+    },
+    "git-range": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "--git",
+        "HEAD~2..HEAD"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d2d6ecc40f299975765436a7f3fc0f8d196c50e82601e9e2d3656f07ab688ce3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {}
+    },
+    "git-count": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "-g",
+        "HEAD-2"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d2d6ecc40f299975765436a7f3fc0f8d196c50e82601e9e2d3656f07ab688ce3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE",
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {}
+    },
+    "tracked": {
+      "argv": [
+        "--no-tree",
+        "--show-types",
+        "tracked.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "dc37fd379b17b82930d56b7917fcb22c17786bd05e2b3d0bf475836b03b494b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types_seen": [
+        "TRAILING_WHITESPACE"
+      ],
+      "changed": {}
+    }
+  }
+}

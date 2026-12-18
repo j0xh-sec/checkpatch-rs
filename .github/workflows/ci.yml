@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: GPL-2.0-only
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly full-tree and history qualification.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  LINUX_PIN: c562ba94045a68f8f6040d86f37c1a86e956df89
+
+jobs:
+  rust:
+    name: Format, lint, test, package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PCRE2
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcre2-dev
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Verify the published crate builds and installs
+        run: |
+          cargo package --locked
+          version="$(cargo pkgid | sed 's/.*[#@]//')"
+          cargo install --locked --path "target/package/checkpatch-rs-$version" --root "$RUNNER_TEMP/install"
+          cd "$RUNNER_TEMP" && env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" "$RUNNER_TEMP/install/bin/checkpatch-rs" --no-tree --list-types > /dev/null
+
+  msrv:
+    name: Minimum supported Rust
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcre2-dev
+      - name: Install Rust 1.88
+        run: rustup toolchain install 1.88 --profile minimal && rustup default 1.88
+      - run: cargo test --locked
+
+  compat:
+    # The binary reproduces the messages of Perl 5.42 and later. Perl 5.44.0
+    # matches the development reference, so every case runs here.
+    name: Differential comparison (reference Perl 5.44)
+    runs-on: ubuntu-24.04
+    container: perl:5.44.0
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PCRE2, Python and diffutils
+        run: apt-get update && apt-get install -y --no-install-recommends libpcre2-dev pkg-config python3 git diffutils ca-certificates curl
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: cargo build --release --locked
+      - name: Record environment
+        run: |
+          rustc --version; perl -v | sed -n 2p; perl -MGetopt::Long -e 'print "Getopt::Long $Getopt::Long::VERSION\n"'
+          python3 --version; git --version; diff --version | head -1; pkg-config --modversion libpcre2-8
+      - name: Cache pinned reference files and samples
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/linux
+            target/samples
+          key: linux-files-${{ env.LINUX_PIN }}-${{ hashFiles('tests/compat/linux-files.json') }}
+      - name: Fetch pinned reference files and samples
+        run: python3 -B tests/compat/fetch.py --linux target/linux --samples target/samples
+      - name: Base suite
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief
+      - name: Report-site coverage
+        run: |
+          python3 -B tests/compat/coverage.py --linux target/linux --jobs 4
+          python3 -B tests/compat/sites.py
+      - name: Filter and edit variants
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --variants --artifacts target/variants
+      - name: Generated edge cases
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --generated 1000 --artifacts target/generated
+      - name: Pinned Linux source files
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --samples target/samples --verify-samples --artifacts target/real
+      - name: Keep failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compat-failures-perl-5.44
+          path: |
+            target/compat
+            target/variants
+            target/generated
+            target/real
+          retention-days: 14
+
+  compat-ubuntu:
+    # Distribution Perl 5.38 and PCRE2 10.42. Three cases depend on the Perl
+    # release and are skipped by name; see README "Known differences":
+    # Getopt::Long before 2.55 words invalid integers as "(number expected)"
+    # (invalid-int, flags-bad-capital), and Perl 5.38 decodes the 5-byte
+    # sequence in generated-bytes-00102 above U+10FFFF and warns.
+    name: Differential comparison (Ubuntu 24.04 Perl and PCRE2)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PCRE2 and reference tooling
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpcre2-dev perl python3 git diffutils
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - name: Record environment
+        run: |
+          rustc --version; perl -v | sed -n 2p; perl -MGetopt::Long -e 'print "Getopt::Long $Getopt::Long::VERSION\n"'
+          python3 --version; git --version; diff --version | head -1; pkg-config --modversion libpcre2-8
+      - name: Cache pinned reference files and samples
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/linux
+            target/samples
+          key: linux-files-${{ env.LINUX_PIN }}-${{ hashFiles('tests/compat/linux-files.json') }}
+      - name: Fetch pinned reference files and samples
+        run: python3 -B tests/compat/fetch.py --linux target/linux --samples target/samples
+      - name: Base suite
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --skip invalid-int --skip flags-bad-capital
+      - name: Filter and edit variants
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --variants --artifacts target/variants
+      - name: Generated edge cases
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --generated 1000 --artifacts target/generated --skip generated-bytes-00102
+      - name: Pinned Linux source files
+        if: ${{ !cancelled() }}
+        run: python3 -B tests/compat/suite.py --linux target/linux --candidate target/release/checkpatch-rs --jobs 4 --brief --samples target/samples --verify-samples --artifacts target/real
+      - name: Keep failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compat-failures-ubuntu
+          path: |
+            target/compat
+            target/variants
+            target/generated
+            target/real
+          retention-days: 14
+
+  tree:
+    name: Full Linux tree and history
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PCRE2 and kernel helper dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpcre2-dev perl python3 python3-git python3-ply git diffutils
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - name: Clone Linux at the pin without historical file contents
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/torvalds/linux.git "$RUNNER_TEMP/linux"
+          git -C "$RUNNER_TEMP/linux" -c advice.detachedHead=false checkout "$LINUX_PIN"
+      - name: In-tree comparison (helpers, CamelCase cache, Git ranges)
+        run: python3 -B tests/compat/tree.py --tree "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --artifacts target/tree
+      - name: Development history from git format-patch
+        run: python3 -B tests/compat/suite.py --linux "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --brief --history development --artifacts target/history
+      - name: Held-out history from git format-patch
+        run: python3 -B tests/compat/suite.py --linux "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --brief --history qualification --artifacts target/qualification
+      - name: Keep failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tree-failures
+          path: |
+            target/tree
+            target/history
+            target/qualification
+          retention-days: 14

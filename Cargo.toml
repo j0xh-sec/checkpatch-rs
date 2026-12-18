@@ -1,0 +1,31 @@
+[package]
+name = "checkpatch-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Native Linux kernel patch and source style checker"
+repository = "https://github.com/j0xh-sec/checkpatch-rs"
+license = "GPL-2.0-only"
+readme = "README.md"
+keywords = ["linux", "kernel", "checkpatch", "lint", "patch"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["src/**", "data/**", "tests/native.rs", "tests/compat/hidden.patch", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "upstream.lock"]
+
+[lib]
+name = "checkpatch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "checkpatch-rs"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
