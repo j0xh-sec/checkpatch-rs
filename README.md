@@ -1,5 +1,9 @@
 # checkpatch-rs
 
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange?logo=rust)](Cargo.toml)
+[![checkpatch.pl v0.32](https://img.shields.io/badge/checkpatch.pl-v0.32-informational?logo=linux&logoColor=white)](https://github.com/torvalds/linux/blob/c562ba94045a68f8f6040d86f37c1a86e956df89/scripts/checkpatch.pl)
+[![Crate dependencies: 0](https://img.shields.io/badge/crate%20dependencies-0-brightgreen)](Cargo.toml)
+
 A native Rust implementation of the Linux kernel's `scripts/checkpatch.pl`.
 It aims to be a drop-in replacement: for the same invocation it produces the
 same reports, standard error, exit status and file edits as the Perl script
