@@ -115,11 +115,11 @@ def environment(home):
                 PERL_HASH_SEED="0", PERL_PERTURB_KEYS="0")
 
 
-def execute(tree, env, case):
+def execute(tree, env, case, timeout=TIMEOUT):
     name, argv, data = case
     try:
         proc = subprocess.run([PROG, *argv], cwd=tree, env=env, input=data,
-                              capture_output=True, timeout=TIMEOUT)
+                              capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return (-1, b"", b"timeout")
     return (proc.returncode, proc.stdout, proc.stderr)
@@ -147,13 +147,13 @@ def clear_caches(tree):
         p.unlink()
 
 
-def phase(tree, env, all_cases, jobs):
+def phase(tree, env, all_cases, jobs, timeout=TIMEOUT):
     """Cold-cache case first and alone, then the rest against the warm cache."""
     clear_caches(tree)
-    results = {all_cases[0][0]: execute(tree, env, all_cases[0])}
+    results = {all_cases[0][0]: execute(tree, env, all_cases[0], timeout)}
     cold = caches(tree)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for case, result in zip(all_cases[1:], pool.map(lambda c: execute(tree, env, c), all_cases[1:])):
+        for case, result in zip(all_cases[1:], pool.map(lambda c: execute(tree, env, c, timeout), all_cases[1:])):
             results[case[0]] = result
     warm = caches(tree)
     clear_caches(tree)
@@ -169,6 +169,8 @@ def main():
     parser.add_argument("--singles", type=int, default=30)
     parser.add_argument("--ranges", type=int, default=20)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--timeout", type=int, default=TIMEOUT,
+                        help="seconds per run; slow runners need more for long Git ranges")
     args = parser.parse_args()
     tree = args.tree.resolve()
     candidate = args.candidate.resolve()
@@ -183,11 +185,11 @@ def main():
         home = Path(tmp, "home")
         home.mkdir()
         env = environment(home)
-        expected, cold_ref, warm_ref = phase(tree, env, all_cases, args.jobs)
+        expected, cold_ref, warm_ref = phase(tree, env, all_cases, args.jobs, args.timeout)
         try:
             shutil.copyfile(candidate, script)
             script.chmod(0o755)
-            actual, cold_rust, warm_rust = phase(tree, env, all_cases, args.jobs)
+            actual, cold_rust, warm_rust = phase(tree, env, all_cases, args.jobs, args.timeout)
         finally:
             git(tree, "checkout", "--", PROG)
         check_tree(tree)

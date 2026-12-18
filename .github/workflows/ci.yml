@@ -165,7 +165,7 @@ jobs:
     name: Full Linux tree and history
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v7
       - name: Install PCRE2 and kernel helper dependencies
@@ -180,10 +180,12 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/torvalds/linux.git "$RUNNER_TEMP/linux"
           git -C "$RUNNER_TEMP/linux" -c advice.detachedHead=false checkout "$LINUX_PIN"
       - name: In-tree comparison (helpers, CamelCase cache, Git ranges)
-        run: python3 -B tests/compat/tree.py --tree "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --artifacts target/tree
+        run: python3 -B tests/compat/tree.py --tree "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --timeout 3600 --artifacts target/tree
       - name: Development history from git format-patch
+        if: ${{ !cancelled() }}
         run: python3 -B tests/compat/suite.py --linux "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --brief --history development --artifacts target/history
       - name: Held-out history from git format-patch
+        if: ${{ !cancelled() }}
         run: python3 -B tests/compat/suite.py --linux "$RUNNER_TEMP/linux" --candidate target/release/checkpatch-rs --jobs 4 --brief --history qualification --artifacts target/qualification
       - name: Keep failure artifacts
         if: failure()
